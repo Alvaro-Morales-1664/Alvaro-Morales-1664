@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Samanthita ❤️</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #fce4ec 0%, #f8bbd0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Lora', serif;
+        }
+
+        .heart-rain {
+            position: fixed;
+            top: -10vh;
+            color: #e91e63;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.02) translateY(-5px);
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: #c62828;
+            border-radius: 5px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #b71c1c;
+            border-radius: 5px;
+            z-index: 1;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid #d32f2f;
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s;
+            z-index: 5;
+        }
+
+        .pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid #e53935;
+            border-right: 160px solid #e53935;
+            border-bottom: 110px solid #d32f2f;
+            border-top: 110px solid transparent;
+            border-radius: 0 0 5px 5px;
+            z-index: 4;
+        }
+
+        .seal {
+            position: absolute;
+            top: 110px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 30% 30%, #ffd700, #ffb300, #b8860b);
+            border-radius: 50%;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: #8a6208;
+            transition: opacity 0.4s;
+        }
+
+        .card {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 270px;
+            height: 180px;
+            background-color: #fffaf0;
+            border-radius: 5px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-delay: 0.2s; 
+            z-index: 2;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            color: #c62828;
+            margin: 0 0 10px 0;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: #444;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .seal {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.open .card {
+            transform: translateX(-50%) translateY(-140px); 
+            z-index: 6;
+        }
+
+        .click-me {
+            position: absolute;
+            bottom: -50px;
+            width: 100%;
+            text-align: center;
+            color: #c62828;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: opacity 0.5s;
+        }
+        
+        .envelope-wrapper.open .click-me {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        function createHeartRain() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-rain');
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 20 + 10;
+            heart.style.fontSize = size + 'px';
+            const duration = Math.random() * 4 + 3;
+            heart.style.animationDuration = duration + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+        setInterval(createHeartRain, 200);
+    </script>
+
+    <div class="container">
+        <div class="envelope-wrapper" onclick="abrirCarta()">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                <div class="seal">❤</div>
+                
+                <div class="card">
+                    <h2>Samanthita...</h2>
+                    <p>¿Me permites ser tu<br>San Valentín?</p>
+                    <p style="margin-top: 10px; font-size: 1.5rem;">🌹</p>
+                </div>
+            </div>
+            <div class="click-me">✨ Toca el sello para abrir ✨</div>
+        </div>
+    </div>
+
+    <audio id="musica" loop>
+        <source src="Solamente-tu.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        function abrirCarta() {
+            const envelope = document.querySelector('.envelope-wrapper');
+            const audio = document.getElementById('musica');
+            envelope.classList.toggle('open');
+            if (envelope.classList.contains('open')) {
+                audio.play().catch(e => console.log("Audio requiere interacción"));
+            } else {
+                audio.pause();
+                audio.currentTime = 0;
+            }
+        }
+    </script>
+</body>
+</html>
